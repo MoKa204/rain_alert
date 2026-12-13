@@ -3,9 +3,9 @@ import requests
 from twilio.rest import Client
 from twilio.http.http_client import TwilioHttpClient
 
-KEY= os.environ.get("OWM_API_KEY")
-account_id = os.environ.get("ACCOUNT_SID")
-auth_token = os.environ.get("AUTH_TOKEN")
+OWM_API_KEY = os.environ.get("OWM_API_KEY")
+ACCOUNT_SID = os.environ.get("ACCOUNT_SID")
+AUTH_TOKEN = os.environ.get("AUTH_TOKEN")
 MY_LAT = 6.121070
 MY_LON = 100.369797
 
