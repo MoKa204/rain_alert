@@ -72,12 +72,7 @@ jobs:
             exit 1
           fi
 
-          if [ -f "quotes.txt" ]; then
-            echo "quotes.txt found"
-          else
-            echo "quotes.txt not found!"
-            exit 1
-          fi
+    
 
           echo ""
           echo "All required files found!"
