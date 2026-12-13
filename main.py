@@ -7,7 +7,7 @@ KEY= os.environ.get("OWM_API_KEY")
 account_id = os.environ.get("ACCOUNT_SID")
 auth_token = os.environ.get("AUTH_TOKEN")
 MY_LAT = 6.121070
-MY_LOG = 100.369797
+MY_LON = 100.369797
 
 
 weather_params = {
