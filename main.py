@@ -3,9 +3,9 @@ import requests
 from twilio.rest import Client
 from twilio.http.http_client import TwilioHttpClient
 
-OWM_API_KEY = os.environ.get("OWM_API_KEY")
-ACCOUNT_SID = os.environ.get("ACCOUNT_SID")
-AUTH_TOKEN = os.environ.get("AUTH_TOKEN")
+OWM_API_KEY = os.environ("OWM_API_KEY")
+ACCOUNT_SID = os.environ("ACCOUNT_SID")
+AUTH_TOKEN = os.environ("AUTH_TOKEN")
 MY_LAT = 6.121070
 MY_LON = 100.369797
 
@@ -13,7 +13,7 @@ MY_LON = 100.369797
 weather_params = {
         'lat': MY_LAT,
         'lon': MY_LON,
-        'appid': KEY,
+        'appid': OWM_API_KEY,
         "cnt": 4,
 }
 response = requests.get(url="https://api.openweathermap.org/data/2.5/forecast", params=weather_params)
@@ -32,7 +32,7 @@ if will_rain:
     proxy_client.session.proxies = {'https':os.environ["https_proxy"]}
 
         
-    client = Client(account_id, auth_token, http_client=proxy_client)
+    client = Client(ACCOUNT_SID, AUTH_TOKEN, http_client=proxy_client)
     message = client.messages.create(
             body="sms_internal_alerts",
             from_='+17372508034',
