@@ -1,7 +1,7 @@
 import os
 import requests
 from twilio.rest import Client
-
+from twilio.http.http_client import TwilioHttpClient
 
 KEY= os.environ.get("OWM_API_KEY")
 account_id = os.environ.get("ACCOUNT_SID")
@@ -28,7 +28,11 @@ for hour_data in data['list']:
         will_rain = True
 
 if will_rain:
-    client = Client(account_id, auth_token)
+    proxy_client = TwilioHttpClient()
+    proxy_client.session.proxies = {'https':os.environ["https_proxy"]}
+
+        
+    client = Client(account_id, auth_token, http_client=proxy_client)
     message = client.messages.create(
             body="sms_internal_alerts",
             from_='+17372508034',
