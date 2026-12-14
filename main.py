@@ -15,6 +15,7 @@ Required environment variables:
 """
 
 import os
+import sys
 import requests
 
 
@@ -22,9 +23,9 @@ import requests
 # Configuration
 # ---------------------------------------------------------------------------
 
-OWM_API_KEY = os.environ.get("OWM_API_KEY")
-TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
-TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
+OWM_API_KEY = os.environ["OWM_API_KEY"]
+TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 # ACCOUNT_SID = os.environ["ACCOUNT_SID"]
 # AUTH_TOKEN = os.environ["AUTH_TOKEN"]
 
@@ -56,6 +57,7 @@ def get_forecast() -> list[dict]:
         'lon': MY_LON,
         'appid': OWM_API_KEY,
         "cnt": FORECAST_BLOCKS,
+        "units": "metric",
     }
     response = requests.get(OWM_ENDPOINT, params=weather_params, timeout=REQUEST_TIMEOUT)
 
@@ -107,4 +109,6 @@ try:
         print("No rains expected. No alert sent.")
 
 except requests.RequestException as error:
-    print(f'Network/API error: {type(error).__name__}: {getattr(error.response, 'status_code', 'no response')}')
+    status = getattr(error.response, "status_code", "no response")
+    print(f"Telegram error ({type(error).__name__}): HTTP {status}")
+    sys.exit(1) 
