@@ -24,6 +24,8 @@ jobs:
       - name: Check secrets are configured
         env:
           OWM_API_KEY: ${{ secrets.OWM_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ACCOUNT_SID: ${{ secrets.ACCOUNT_SID }}
           AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
         run: |
@@ -35,20 +37,20 @@ jobs:
             echo "OWM_API_KEY is configured"
           fi
 
-          if [ -z "$ACCOUNT_SID" ]; then
-            echo "ACCOUNT_SID secret is not set!"
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then
+            echo "TELEGRAM_BOT_TOKEN secret is not set!"
             echo "Go to Settings > Secrets > Actions and add it."
             exit 1
           else
-            echo "ACCOUNT_SID is configured"
+            echo "TELEGRAM_BOT_TOKEN is configured"
           fi
           
-          if [ -z "$AUTH_TOKEN" ]; then
-            echo "AUTH_TOKEN secret is not set!"
+          if [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "TELEGRAM_CHAT_ID secret is not set!"
             echo "Go to Settings > Secrets > Actions and add it."
             exit 1
           else
-            echo "AUTH_TOKEN is configured"
+            echo "TELEGRAM_CHAT_ID is configured"
           fi
 
           echo ""
