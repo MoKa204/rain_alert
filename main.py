@@ -17,12 +17,14 @@ Required environment variables:
 import os
 import sys
 import requests
+from datetime import datetime, timedelta, timezone
 
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-
+# Convert time to Malaysia time
+MALAYSIA_TZ = timezone(timedelta(hours=8))
 OWM_API_KEY = os.environ["OWM_API_KEY"]
 TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
@@ -77,10 +79,11 @@ def find_rainy_blocks(forecast: list[dict]) -> list[dict]:
 def build_message(rainy_blocks: list[dict]) -> str:
     lines = ["☔️ Rain Alert! Bring an umbrella.", ""]
     for block in rainy_blocks:
-        time_utc = block['dt_txt']
+        dt_myt = datetime.fromtimestamp(block['dt'], tz=MALAYSIA_TZ)
+        time_myt = dt_myt.strftime("%d %b, %I:%M %p")
         description = block['weather'][0]['description']
         temp = block['main']['temp']
-        lines.append(f'• {time_utc} UTC: {description}, {temp:.0f} °C')
+        lines.append(f'• {time_myt} UTC: {description}, {temp:.0f} °C')
 
     return "\n".join(lines)
 
