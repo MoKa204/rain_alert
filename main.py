@@ -83,7 +83,7 @@ def build_message(rainy_blocks: list[dict]) -> str:
         time_myt = dt_myt.strftime("%d %b, %I:%M %p")
         description = block['weather'][0]['description']
         temp = block['main']['temp']
-        lines.append(f'• {time_myt} UTC: {description}, {temp:.0f} °C')
+        lines.append(f'• {time_myt} MYT: {description}, {temp:.0f} °C')
 
     return "\n".join(lines)
 
