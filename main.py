@@ -16,8 +16,7 @@ Required environment variables:
 
 import os
 import requests
-from twilio.rest import Client
-from twilio.http.http_client import TwilioHttpClient
+
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -30,10 +29,9 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
 # AUTH_TOKEN = os.environ["AUTH_TOKEN"]
 
 # Location to monitor (currently Alor Setar, Kedah, Malaysia).
-# MY_LAT = 6.121070
-# MY_LON = 100.369797
-MY_LAT = 46.947975
-MY_LON = 7.447447
+MY_LAT = 6.121070
+MY_LON = 100.369797
+
 
 # Number of 3-hour forecast blocks to check. 4 blocks = the next 12 hours.
 FORECAST_BLOCKS = 5
