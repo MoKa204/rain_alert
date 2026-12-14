@@ -57,7 +57,7 @@ Edit the constants at the top of `main.py`:
 | Constant                   | Default        | Meaning                                    |
 |----------------------------|----------------|--------------------------------------------|
 | `MY_LAT`, `MY_LON`         | Alor Setar     | Location to check                          |
-| `FORECAST_BLOCKS`          | `4`            | Number of 3-hour blocks (4 = 12 hours)     |
+| `FORECAST_BLOCKS`          | `5`            | Number of 3-hour blocks (5 = 15 hours)     |
 | `PRECIPITATION_CODE_LIMIT` | `700`          | Use `600` to ignore snow                   |
 
 To change the time, edit the `cron` line in `.github/workflows/rain_alert.yml`.
