@@ -1,14 +1,14 @@
 # ☔ Rain Alert
 
 A small Python script that checks the weather forecast every morning and
-sends a **Telegram message** if rain is expected in the next 12 hours.
+sends a **Telegram message** if rain is expected in the next 15 hours.
 It runs automatically and for free on **GitHub Actions**.
 
 ## How it works
 
 1. GitHub Actions starts the script every day at 07:00 Malaysia time.
 2. The script asks the [OpenWeatherMap](https://openweathermap.org/forecast5)
-   API for the next 4 forecast blocks (3 hours each = 15 hours).
+   API for the next 5 forecast blocks (3 hours each = 15 hours).
 3. If any block has a weather code below 700 (thunderstorm, drizzle, rain,
    snow), it sends a Telegram message listing when and what to expect.
 4. If no rain is expected, nothing is sent.
